@@ -1,0 +1,52 @@
+{%- comment -%}
+  Страница собирается из README.md. Оглавление между комментариями
+  vim-markdown-toc уходит в боковую колонку, а шапку README до него
+  заменяет шапка сайта.
+{%- endcomment -%}
+{%- assign before = content | split: '<!-- vim-markdown-toc GFM -->' -%}
+{%- if before.size > 1 -%}
+  {%- assign after = before[1] | split: '<!-- vim-markdown-toc -->' -%}
+  {%- assign toc = after[0] -%}
+  {%- assign body = after[1] -%}
+{%- else -%}
+  {%- assign body = content -%}
+{%- endif -%}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  {% seo %}
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23b8283f'/><text x='16' y='23' font-family='Georgia,serif' font-size='22' fill='white' text-anchor='middle'>§</text></svg>">
+  <link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}?v={{ site.github.build_revision }}">
+</head>
+<body>
+  <a class="skip" href="#content">К тексту</a>
+
+  <header class="hero">
+    <h1 lang="en">Hacker Laws</h1>
+    <p>{{ site.description }}</p>
+    <nav aria-label="Ссылки проекта">
+      <a href="https://github.com/{{ site.repository }}">Перевод на GitHub</a>
+      <a href="https://github.com/dwmkerr/hacker-laws">Оригинал Дэйва Керра</a>
+    </nav>
+  </header>
+
+  <div class="page">
+    {%- if toc %}
+    <details class="toc">
+      <summary>Содержание</summary>
+      <nav id="toc" aria-label="Содержание">{{ toc }}</nav>
+    </details>
+    {%- endif %}
+
+    <main id="content">
+      {{ body }}
+      {%- if toc %}
+      <a class="to-toc" href="#toc">↑ Содержание</a>
+      {%- endif %}
+    </main>
+  </div>
+</body>
+</html>

@@ -1,1 +1,15 @@
-theme: jekyll-theme-cayman
+title: Hacker Laws
+tagline: свод законов разработки
+description: Законы, теории, принципы и модели, которые полезно знать разработчику.
+lang: ru_RU
+repository: solarrust/hacker-laws
+
+# Заголовок страницы берём из title, а не из первого заголовка README
+titles_from_headings:
+  enabled: false
+
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: default

@@ -1,0 +1,177 @@
+:root {
+  color-scheme: light dark;
+  --bg: #fff;
+  --text: #1d2026;
+  --muted: #626974;
+  --line: #e2e5ea;
+  --accent: #b8283f;
+  --code: #f2f4f7;
+  --serif: "PT Serif", Georgia, "Times New Roman", serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #16181d;
+    --text: #dfe2e8;
+    --muted: #9aa1ad;
+    --line: #2d313a;
+    --accent: #ff8a9a;
+    --code: #242831;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html {
+  font: 1.0625rem/1.65 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  scroll-padding-top: 1.5rem;
+  -webkit-text-size-adjust: 100%;
+}
+
+body { margin: 0; }
+
+a {
+  color: inherit;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: .2em;
+}
+a:hover { color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 1rem; top: 1rem; padding: .5rem 1rem; background: var(--bg); z-index: 2; }
+
+/* Шапка */
+.hero,
+.page {
+  max-width: 72rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 2.5rem);
+}
+.hero { padding-block: clamp(2.5rem, 7vw, 5rem) clamp(2rem, 5vw, 3.5rem); }
+.hero h1 {
+  margin: 0;
+  font: 700 clamp(2.75rem, 8vw, 5rem)/1 var(--serif);
+  letter-spacing: -.02em;
+}
+/* Вторая строка content прячет знак от скринридеров, первая — для старых браузеров */
+.hero h1::before { content: "§ "; content: "§ " / ""; color: var(--accent); }
+.hero p { max-width: 32rem; margin: 1.25rem 0 1.5rem; font-size: 1.25rem; line-height: 1.45; text-wrap: balance; }
+.hero nav { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
+
+/* Сетка */
+.page { padding-bottom: 4rem; background: linear-gradient(var(--line) 0 0) top / 100% 1px no-repeat content-box; }
+main { min-width: 0; max-width: 40rem; counter-reset: law; overflow-wrap: break-word; }
+
+/* Оглавление */
+.toc { font-size: .9375rem; line-height: 1.4; }
+.toc summary { padding-block: 1rem; font-weight: 600; cursor: pointer; }
+.toc ul { margin: 0; padding: 0; list-style: none; }
+.toc nav { padding-bottom: 1.5rem; counter-reset: law; scroll-margin-top: 4rem; }
+.toc nav > ul > li > a { display: block; padding-block: .4rem; font-weight: 600; }
+.toc li li { counter-increment: law; }
+.toc li li a { display: grid; grid-template-columns: 2rem 1fr; padding-block: .3rem; }
+.toc li li a::before { content: counter(law); content: counter(law) / ""; color: var(--muted); font-variant-numeric: tabular-nums; }
+.toc a { text-decoration: none; }
+.toc a:focus-visible { outline-offset: -2px; }
+
+/* Текст */
+main h2 { margin: 7rem 0 1rem; font: 700 2.25rem/1.15 var(--serif); letter-spacing: -.01em; }
+main > hr:first-child + h2 { margin-top: 2.5rem; }
+main h3 {
+  margin: 3.5rem 0 .5rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--line);
+  font-size: 1.5rem;
+  line-height: 1.25;
+  text-wrap: balance;
+  counter-increment: law;
+}
+main h3::before {
+  content: "§ " counter(law);
+  content: "§ " counter(law) / "";
+  display: block;
+  margin-bottom: .35rem;
+  font: 400 1rem/1 var(--serif);
+  color: var(--accent);
+}
+main p, main ul, main ol { margin: 0 0 1.1rem; }
+main ul, main ol { padding-left: 1.4rem; }
+main li { margin-bottom: .35rem; }
+main li::marker { color: var(--muted); }
+main hr { display: none; }
+
+/* Ссылка на источник сразу под заголовком закона */
+main h3 + p:has(> a:only-child) { font-size: .9375rem; color: var(--muted); }
+
+blockquote {
+  margin: 1.75rem 0;
+  padding-left: 1.25rem;
+  border-left: 3px solid var(--accent);
+  font: 1.3125rem/1.45 var(--serif);
+}
+blockquote p { margin: 0; }
+blockquote ol { font-size: 1.125rem; margin-block: .75rem; }
+blockquote p + p:last-child { margin-top: .75rem; font: 1rem/1.4 system-ui, sans-serif; color: var(--muted); }
+blockquote p + p:last-child em { font-style: normal; }
+
+code { padding: .1em .35em; border-radius: 4px; background: var(--code); font: .9em var(--mono); }
+
+main p img { display: block; max-width: 100%; height: auto; margin-block: 1.75rem; }
+
+/* Схемы нарисованы для белого фона */
+@media (prefers-color-scheme: dark) {
+  main p > img { padding: 1rem; border-radius: 8px; background: #fff; }
+}
+
+table { display: block; border-collapse: collapse; }
+table tbody { display: grid; }
+table tr { display: grid; grid-template-columns: repeat(auto-fill, minmax(7rem, 1fr)); gap: 1.25rem; }
+table td { padding: 0; font-size: .875rem; line-height: 1.4; }
+table td img { width: 64px; border-radius: 50%; }
+table sub { font-size: 1em; vertical-align: baseline; }
+table a { text-decoration: none; }
+
+.to-toc {
+  position: sticky;
+  bottom: 1rem;
+  display: block;
+  width: fit-content;
+  margin: 2rem 0 0 auto;
+  padding: .55rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  background: var(--bg);
+  font-size: .9375rem;
+  text-decoration: none;
+}
+
+@media (min-width: 60rem) {
+  .page { display: grid; grid-template-columns: 18rem minmax(0, 1fr); gap: 4rem; }
+
+  .toc {
+    position: sticky;
+    top: 0;
+    align-self: start;
+    max-height: 100vh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 2.5rem 1rem 2.5rem 0;
+    scrollbar-width: thin;
+  }
+
+  /* На широком экране оглавление всегда раскрыто */
+  @supports selector(::details-content) {
+    .toc::details-content { content-visibility: visible; display: block; block-size: auto; }
+    .toc summary { display: none; }
+    .to-toc { display: none; }
+  }
+}
+
+@media print {
+  .toc, .to-toc, .hero nav { display: none; }
+}
